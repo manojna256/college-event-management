@@ -143,6 +143,21 @@ function Attendance() {
             JSON.parse(
               decodedText
             );
+            const registeredStudent =
+                registrations.find(
+                  (reg) =>
+                    reg.studentEmail ===
+                      qrData.studentEmail &&
+                    String(reg.eventId) ===
+                      String(qrData.eventId)
+                );
+
+              if (!registeredStudent) {
+                alert(
+                  "Student is not registered for this event"
+                );
+                return;
+              }
 
           const updatedAttendance =
             [...attendance];
